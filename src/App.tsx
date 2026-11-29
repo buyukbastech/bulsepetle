@@ -103,7 +103,10 @@ function parsePriceNumber(priceStr: string): number {
 export default function App() {
   // Persistent state initialized from LocalStorage or mockData
   const [suppliers, setSuppliers] = useState<Supplier[]>(() => {
-    return readStoredValue(STORAGE_KEYS.SUPPLIERS, INITIAL_SUPPLIERS);
+    const storedSuppliers = readStoredValue(STORAGE_KEYS.SUPPLIERS, INITIAL_SUPPLIERS);
+    return Array.isArray(storedSuppliers)
+      ? storedSuppliers.filter((supplier) => supplier.name.trim() !== 'Ahmet Lojistik')
+      : INITIAL_SUPPLIERS;
   });
 
   const [products, setProducts] = useState<Product[]>(() => {

@@ -111,13 +111,16 @@ create policy "Only insert pre_applications"
   with check (true);
 
 drop policy if exists "Public all buyer_requests" on public.buyer_requests;
-create policy "Public all buyer_requests" on public.buyer_requests for all using (true) with check (true);
+drop policy if exists "Public read buyer_requests" on public.buyer_requests;
+drop policy if exists "Public insert buyer_requests" on public.buyer_requests;
+create policy "Public read buyer_requests" on public.buyer_requests for select using (true);
+create policy "Public insert buyer_requests" on public.buyer_requests for insert with check (true);
 
 drop policy if exists "Public all products" on public.products;
-create policy "Public all products" on public.products for all using (true) with check (true);
+drop policy if exists "Public read products" on public.products;
+drop policy if exists "Public insert products" on public.products;
+create policy "Public read products" on public.products for select using (true);
+create policy "Public insert products" on public.products for insert with check (true);
 
 drop policy if exists "Public all conversations" on public.conversations;
-create policy "Public all conversations" on public.conversations for all using (true) with check (true);
-
 drop policy if exists "Public all notifications" on public.notifications;
-create policy "Public all notifications" on public.notifications for all using (true) with check (true);

@@ -98,7 +98,7 @@ export async function testSupabaseConnection(): Promise<{ ok: boolean; message: 
   if (!isSupabaseConfigured()) {
     return { ok: false, message: 'Lütfen geçerli bir Supabase Project URL ve Anon Key girin.' };
   }
-  const { error } = await supabaseFetch<unknown[]>('pre_applications?select=id&limit=1', {
+  const { error } = await supabaseFetch<unknown[]>('products?select=id&limit=1', {
     method: 'GET',
   });
 
@@ -490,6 +490,21 @@ alter table public.pre_applications enable row level security;
 alter table public.buyer_requests enable row level security;
 alter table public.products enable row level security;
 
-create policy "Public all pre_applications" on public.pre_applications for all using (true) with check (true);
-create policy "Public all buyer_requests" on public.buyer_requests for all using (true) with check (true);
-create policy "Public all products" on public.products for all using (true) with check (true);`;
+drop policy if exists "Public select pre_applications" on public.pre_applications;
+drop policy if exists "Public update pre_applications" on public.pre_applications;
+drop policy if exists "Public all pre_applications" on public.pre_applications;
+drop policy if exists "Public insert pre_applications" on public.pre_applications;
+drop policy if exists "Only insert pre_applications" on public.pre_applications;
+create policy "Only insert pre_applications" on public.pre_applications for insert with check (true);
+
+drop policy if exists "Public all buyer_requests" on public.buyer_requests;
+drop policy if exists "Public read buyer_requests" on public.buyer_requests;
+drop policy if exists "Public insert buyer_requests" on public.buyer_requests;
+create policy "Public read buyer_requests" on public.buyer_requests for select using (true);
+create policy "Public insert buyer_requests" on public.buyer_requests for insert with check (true);
+
+drop policy if exists "Public all products" on public.products;
+drop policy if exists "Public read products" on public.products;
+drop policy if exists "Public insert products" on public.products;
+create policy "Public read products" on public.products for select using (true);
+create policy "Public insert products" on public.products for insert with check (true);`;
