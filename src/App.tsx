@@ -365,6 +365,17 @@ export default function App() {
   const howItWorksRef = useRef<HTMLElement | null>(null);
   const preRegSectionRef = useRef<HTMLElement | null>(null);
 
+  const scrollSectionIntoView = (section: HTMLElement | null) => {
+    if (!section) return;
+    const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 0;
+    const availableHeight = window.innerHeight - headerHeight - 24;
+    const sectionHeight = section.getBoundingClientRect().height;
+    const verticalGap = Math.max(0, (availableHeight - sectionHeight) / 2);
+    const targetTop =
+      window.scrollY + section.getBoundingClientRect().top - headerHeight - verticalGap - 12;
+    window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+  };
+
   useEffect(() => {
     const path = window.location.pathname.replace(/\/+$/, '');
     const target = path === '/on_basvuru'
@@ -373,7 +384,7 @@ export default function App() {
         ? howItWorksRef.current
         : null;
     if (!target) return;
-    const frame = window.requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    const frame = window.requestAnimationFrame(() => scrollSectionIntoView(target));
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
@@ -1091,7 +1102,7 @@ export default function App() {
     setLastSubmittedRef(null);
     navigateToPagePath('/on_basvuru');
     setTimeout(() => {
-      preRegSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollSectionIntoView(preRegSectionRef.current);
     }, 50);
   };
 
