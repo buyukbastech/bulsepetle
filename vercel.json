@@ -4,6 +4,10 @@
     {
       "source": "/on_basvuru",
       "destination": "/"
+    },
+    {
+      "source": "/nasil_calisir",
+      "destination": "/"
     }
   ]
 }

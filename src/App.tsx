@@ -366,10 +366,14 @@ export default function App() {
   const preRegSectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (window.location.pathname.replace(/\/+$/, '') !== '/on_basvuru') return;
-    const frame = window.requestAnimationFrame(() => {
-      preRegSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    const path = window.location.pathname.replace(/\/+$/, '');
+    const target = path === '/on_basvuru'
+      ? preRegSectionRef.current
+      : path === '/nasil_calisir'
+        ? howItWorksRef.current
+        : null;
+    if (!target) return;
+    const frame = window.requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
@@ -1085,15 +1089,24 @@ export default function App() {
   const scrollToPreReg = (role: ApplicationRole) => {
     handleSelectAppRole(role);
     setLastSubmittedRef(null);
-    const url = new URL(window.location.href);
-    url.pathname = '/on_basvuru';
-    url.searchParams.delete('kayit');
-    if (window.location.pathname !== '/on_basvuru' || window.location.search !== url.search) {
-      window.history.pushState({}, '', url);
-    }
+    navigateToPagePath('/on_basvuru');
     setTimeout(() => {
       preRegSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 50);
+  };
+
+  const navigateToPagePath = (path: string) => {
+    const url = new URL(window.location.href);
+    url.pathname = path;
+    url.searchParams.delete('kayit');
+    if (window.location.pathname !== path || window.location.search !== url.search) {
+      window.history.pushState({}, '', url);
+    }
+  };
+
+  const scrollToHowItWorks = () => {
+    navigateToPagePath('/nasil_calisir');
+    howItWorksRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const openPreRegModal = (role: ApplicationRole) => {
@@ -2208,7 +2221,7 @@ export default function App() {
               href="#nasil-calisir"
               onClick={(e) => {
                 e.preventDefault();
-                howItWorksRef.current?.scrollIntoView({ behavior: 'smooth' });
+                scrollToHowItWorks();
               }}
               style={{ color: '#111827', textDecoration: 'none' }}
             >
