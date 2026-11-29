@@ -2077,13 +2077,14 @@ export default function App() {
       <header style={{ borderBottom: '1px solid #E5E7EB', position: 'sticky', top: 0, background: '#FFFFFF', zIndex: 100 }}>
         <div className="header-inner">
           <a
-            href="#top"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
               setSelectedCategory('tumu');
               setSelectedCity('Tüm şehirler');
               setSearchQuery('');
               setNearbyOnly(false);
+              navigateToPagePath('/');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             aria-label="Bulsepetle ana sayfa"
