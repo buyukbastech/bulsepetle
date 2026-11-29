@@ -365,6 +365,14 @@ export default function App() {
   const howItWorksRef = useRef<HTMLElement | null>(null);
   const preRegSectionRef = useRef<HTMLElement | null>(null);
 
+  useEffect(() => {
+    if (window.location.pathname.replace(/\/+$/, '') !== '/on_basvuru') return;
+    const frame = window.requestAnimationFrame(() => {
+      preRegSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => {
@@ -1077,6 +1085,12 @@ export default function App() {
   const scrollToPreReg = (role: ApplicationRole) => {
     handleSelectAppRole(role);
     setLastSubmittedRef(null);
+    const url = new URL(window.location.href);
+    url.pathname = '/on_basvuru';
+    url.searchParams.delete('kayit');
+    if (window.location.pathname !== '/on_basvuru' || window.location.search !== url.search) {
+      window.history.pushState({}, '', url);
+    }
     setTimeout(() => {
       preRegSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 50);
