@@ -2813,8 +2813,9 @@ export default function App() {
         </section>
 
         {/* INTERACTIVE DISCOVERY & SHOWCASE SECTION */}
-        <section ref={discoveryRef} style={{ padding: '56px 0 0' }}>
+        <section ref={discoveryRef} className="discovery-section" style={{ padding: '56px 0 0' }}>
           <div
+            className="discovery-heading"
             style={{
               display: 'flex',
               flexWrap: 'wrap',
@@ -2887,6 +2888,7 @@ export default function App() {
 
             {/* Tabs */}
             <div
+              className="discovery-tabs"
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
@@ -2949,6 +2951,7 @@ export default function App() {
 
           {/* Sub-filter, Region/City/District Matching & Sort bar */}
           <div
+            className="discovery-toolbar"
             style={{
               display: 'flex',
               flexWrap: 'wrap',
@@ -2958,9 +2961,10 @@ export default function App() {
               marginTop: '18px',
             }}
           >
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
+            <div className="discovery-filter-group" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
               {/* Region Selector (7 Geographic Regions) */}
               <div
+                className="discovery-filter-control"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -3000,6 +3004,7 @@ export default function App() {
 
               {/* Province (81 İl) Selector */}
               <div
+                className="discovery-filter-control"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -3043,6 +3048,7 @@ export default function App() {
               {/* District (İlçe) Selector when a city is selected */}
               {selectedCity !== 'Tüm şehirler' && (
                 <div
+                  className="discovery-filter-control"
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -3080,6 +3086,7 @@ export default function App() {
 
               {/* Match My Registered Location Button */}
               <button
+                className="discovery-filter-button"
                 type="button"
                 onClick={() => {
                   const next = !matchMyLocationOnly;
@@ -3122,6 +3129,7 @@ export default function App() {
               </button>
 
               <button
+                className="discovery-filter-button"
                 type="button"
                 onClick={() => setVerifiedOnly((v) => !v)}
                 style={{
@@ -3142,6 +3150,7 @@ export default function App() {
               </button>
 
               <div
+                className="discovery-filter-control discovery-sort-control"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -3191,7 +3200,7 @@ export default function App() {
               )}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <div className="discovery-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
               <button
                 type="button"
                 onClick={() => setActiveModal('sepet-detail')}
@@ -3302,7 +3311,7 @@ export default function App() {
                 filteredSuppliers.map((sup) => (
                   <div
                     key={sup.id}
-                    className="interactive-card"
+                    className="interactive-card supplier-card"
                     style={{
                       border: '1px solid #E5E7EB',
                       borderRadius: '20px',
@@ -3393,6 +3402,7 @@ export default function App() {
 
                       {/* Written Location & Open Address Box */}
                       <div
+                        className="supplier-address"
                         style={{
                           marginTop: '12px',
                           background: '#F9FAFB',
@@ -3597,6 +3607,7 @@ export default function App() {
                     </div>
 
                     <div
+                      className="supplier-card-footer"
                       style={{
                         borderTop: '1px solid #F3F4F6',
                         paddingTop: '14px',
