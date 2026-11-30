@@ -271,6 +271,7 @@ export default function App() {
 
   // Modals & selected entities
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [selectedSupplier, setSelectedSupplier] = useState<Supplier | null>(null);
   const [selectedRequest, setSelectedRequest] = useState<BuyerRequest | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -378,6 +379,13 @@ export default function App() {
 
   useEffect(() => {
     const path = window.location.pathname.replace(/\/+$/, '');
+    if (path === '/on_basvuru' && window.matchMedia('(max-width: 760px)').matches) {
+      const role = new URLSearchParams(window.location.search).get('kayit');
+      if (role === 'alici' || role === 'tedarikci') handleSelectAppRole(role);
+      setLastSubmittedRef(null);
+      setActiveModal('pre-register');
+      return;
+    }
     const target = path === '/on_basvuru'
       ? preRegSectionRef.current
       : path === '/nasil_calisir'
@@ -1100,7 +1108,12 @@ export default function App() {
   const scrollToPreReg = (role: ApplicationRole) => {
     handleSelectAppRole(role);
     setLastSubmittedRef(null);
+    setIsMobileMenuOpen(false);
     navigateToPagePath('/on_basvuru');
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      setActiveModal('pre-register');
+      return;
+    }
     setTimeout(() => {
       scrollSectionIntoView(preRegSectionRef.current);
     }, 50);
@@ -2095,6 +2108,7 @@ export default function App() {
               setSelectedCity('Tüm şehirler');
               setSearchQuery('');
               setNearbyOnly(false);
+              setIsMobileMenuOpen(false);
               navigateToPagePath('/');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
@@ -2119,6 +2133,19 @@ export default function App() {
               <span style={{ color: '#0F3D3A' }}>sepetle</span>
             </span>
           </a>
+
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            aria-label={isMobileMenuOpen ? 'Menüyü kapat' : 'Menüyü aç'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="site-navigation"
+            onClick={() => setIsMobileMenuOpen((open) => !open)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
 
           <form onSubmit={handleSearchSubmit} className="search-form">
             <label style={{ flex: '1 1 200px', display: 'flex', flexDirection: 'column', minWidth: 0 }}>
@@ -2209,7 +2236,12 @@ export default function App() {
             </button>
           </form>
 
-          <nav aria-label="Ana menü" className="nav-menu">
+          <nav
+            id="site-navigation"
+            aria-label="Ana menü"
+            className={`nav-menu${isMobileMenuOpen ? ' is-open' : ''}`}
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
             <a
               href="#on-kayit"
               onClick={(e) => {
