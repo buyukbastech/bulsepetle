@@ -264,6 +264,7 @@ export default function App() {
   const [verifiedOnly, setVerifiedOnly] = useState<boolean>(false);
   const [matchMyLocationOnly, setMatchMyLocationOnly] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<SortOption>('recommended');
+  const [showAdvancedDiscoveryFilters, setShowAdvancedDiscoveryFilters] = useState(false);
 
   // Hero interactive request preview index
   const [heroRequestIdx, setHeroRequestIdx] = useState<number>(0);
@@ -1097,6 +1098,13 @@ export default function App() {
     if (adminRoleFilter === 'all') return applications;
     return applications.filter((a) => a.role === adminRoleFilter);
   }, [applications, adminRoleFilter]);
+
+  const activeAdvancedFilterCount = [
+    selectedDistrictFilter !== 'Tüm ilçeler',
+    matchMyLocationOnly,
+    verifiedOnly,
+    Boolean(searchQuery.trim()),
+  ].filter(Boolean).length;
 
   const scrollToDiscovery = (tab?: DiscoveryTab) => {
     if (tab) setActiveTab(tab);
@@ -3045,6 +3053,18 @@ export default function App() {
                 </select>
               </div>
 
+              <button
+                type="button"
+                className="discovery-more-filters"
+                aria-expanded={showAdvancedDiscoveryFilters}
+                onClick={() => setShowAdvancedDiscoveryFilters((open) => !open)}
+              >
+                {showAdvancedDiscoveryFilters ? 'Daha az filtre' : 'Daha fazla filtre'}
+                {activeAdvancedFilterCount > 0 && <span className="filter-count">{activeAdvancedFilterCount}</span>}
+                <span className="filter-toggle-icon" aria-hidden="true">{showAdvancedDiscoveryFilters ? '−' : '+'}</span>
+              </button>
+
+              {showAdvancedDiscoveryFilters && <div className="discovery-advanced-filters">
               {/* District (İlçe) Selector when a city is selected */}
               {selectedCity !== 'Tüm şehirler' && (
                 <div
@@ -3198,11 +3218,13 @@ export default function App() {
                   Arama: &ldquo;{searchQuery}&rdquo;
                 </span>
               )}
+              </div>}
             </div>
 
             <div className="discovery-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
               <button
                 type="button"
+                className="discovery-cart-button"
                 onClick={() => setActiveModal('sepet-detail')}
                 style={{
                   background: '#F3F7F6',
@@ -3215,11 +3237,12 @@ export default function App() {
                   cursor: 'pointer',
                 }}
               >
-                Talep Sepetim: <strong style={{ color: '#EA580C' }}>{sepetIds.length} ürün</strong> (İncele)
+                Sepetim <strong>{sepetIds.length}</strong>
               </button>
               {sepetIds.length > 0 && (
                 <button
                   type="button"
+                  className="discovery-quote-button"
                   onClick={() => {
                     const selectedTitles = products
                       .filter((p) => sepetIds.includes(p.id))
@@ -3239,7 +3262,7 @@ export default function App() {
                     cursor: 'pointer',
                   }}
                 >
-                  Sepettekiler İçin Teklif İste ›
+                  Sepetten talep oluştur ›
                 </button>
               )}
             </div>
@@ -3452,7 +3475,7 @@ export default function App() {
                             ? supplierRealProducts.slice(0, 3)
                             : sup.isUserCreated
                             ? []
-                            : sup.sampleImages && sup.sampleImages.length > 0
+                          : sup.sampleImages && sup.sampleImages.length > 0
                             ? sup.sampleImages
                             : INITIAL_SUPPLIERS.find((is) => is.id === sup.id)?.sampleImages || [];
 
@@ -3522,7 +3545,7 @@ export default function App() {
                                 gap: '8px',
                               }}
                             >
-                              {imgs.map((img, i) => (
+                              {imgs.slice(0, 2).map((img, i) => (
                                 <div
                                   key={i}
                                   onClick={() => {
@@ -3588,7 +3611,7 @@ export default function App() {
                       })()}
 
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '14px' }}>
-                        {sup.specialties.map((sp) => (
+                        {sup.specialties.slice(0, 3).map((sp) => (
                           <span
                             key={sp}
                             style={{

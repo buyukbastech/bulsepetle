@@ -202,8 +202,71 @@ button:active {
   border-radius: 12px !important;
 }
 
+.discovery-more-filters {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e2e9e7;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #31514e;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.discovery-more-filters:hover {
+  border-color: #b8d4cf;
+  background: #f4f8f7;
+}
+
+.discovery-more-filters .filter-count {
+  display: inline-flex;
+  min-width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #e6f2f0;
+  color: #0f766e;
+  font-size: 11px;
+}
+
+.discovery-more-filters .filter-toggle-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.discovery-advanced-filters {
+  display: contents;
+}
+
 .discovery-actions {
   justify-content: flex-end;
+}
+
+.discovery-cart-button,
+.discovery-quote-button {
+  min-height: 42px;
+  border-radius: 12px !important;
+  padding: 8px 13px !important;
+}
+
+.discovery-cart-button strong {
+  display: inline-flex;
+  min-width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #fff1e7;
+  color: #ea580c !important;
+  font-size: 12px;
 }
 
 .discovery-grid-suppliers {
@@ -549,9 +612,14 @@ button:active {
   }
 
   .discovery-filter-button,
+  .discovery-more-filters,
   .discovery-actions button {
     width: 100%;
     justify-content: center;
+  }
+
+  .discovery-advanced-filters {
+    display: contents;
   }
 
   .supplier-card {
